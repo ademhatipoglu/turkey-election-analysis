@@ -1,0 +1,340 @@
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #0d0d1a;
+  --bg-secondary: #12122a;
+  --bg-card: #1a1a35;
+  --bg-hover: #22224a;
+  --accent: #4f8ef7;
+  --text-primary: #e8eaf6;
+  --text-muted: #8888aa;
+  --border: #2a2a50;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── App Layout ─── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── Header ─── */
+.app-header {
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1060 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+
+.header-title { display: flex; align-items: center; gap: 14px; }
+.header-flag { font-size: 2rem; }
+.header-title h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; }
+.header-title p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.header-badge {
+  background: linear-gradient(135deg, #4f8ef7, #7c5fe6);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Main Layout ─── */
+.app-main {
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+  width: 260px;
+  min-width: 220px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+/* ─── Map Section ─── */
+.map-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  padding: 0;
+}
+
+.map-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 8px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Map Container ─── */
+.map-container {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  background: #0d0d1a;
+}
+
+.map-tooltip {
+  position: absolute;
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid #4f8ef7;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  color: #e8eaf6;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+/* ─── Year Slider ─── */
+.year-slider-container {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.year-display {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  min-width: 90px;
+  letter-spacing: -1px;
+}
+
+.slider-wrapper { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.year-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 6px;
+  cursor: pointer;
+}
+
+.year-labels { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.year-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.year-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.year-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── Legend ─── */
+.legend {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+
+.legend h3 { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.legend-item:last-child { border-bottom: none; }
+
+.legend-color {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.legend-name { font-weight: 700; font-size: 0.85rem; min-width: 36px; }
+.legend-ideology { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ─── National Stats ─── */
+.national-stats {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+
+.national-stats h3 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+.stats-row { display: flex; align-items: center; }
+
+.stats-list { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+.stats-list-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+}
+.stats-color { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.stats-party { font-weight: 700; min-width: 38px; }
+.stats-wins { color: var(--text-muted); margin-left: auto; }
+
+.turnout-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.turnout-info strong { color: var(--text-primary); }
+.separator { color: var(--border); margin: 0 2px; }
+
+/* ─── Modal ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: #14142a;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: #3a3a60; }
+
+.modal-header { margin-bottom: 20px; }
+.modal-header h2 { font-size: 1.6rem; font-weight: 800; }
+.modal-year {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+.stat-card.winner { grid-column: 1; }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 1.2rem; font-weight: 800; }
+.stat-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+.modal-chart { margin-bottom: 20px; }
+.modal-chart h3 { font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+.modal-results { display: flex; flex-direction: column; gap: 8px; }
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-color { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.result-party { font-weight: 700; font-size: 0.85rem; min-width: 42px; }
+.result-bar-wrap { flex: 1; background: var(--bg-hover); border-radius: 4px; height: 8px; overflow: hidden; }
+.result-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.result-pct { font-size: 0.82rem; color: var(--text-muted); min-width: 42px; text-align: right; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .app-main { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; }
+  .year-slider-container { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .year-display { font-size: 1.6rem; }
+  .modal { padding: 18px; }
+  .modal-stats { grid-template-columns: 1fr 1fr; }
+}
